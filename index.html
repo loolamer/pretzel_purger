@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>بريتزل برجر | المنيو الإلكتروني</title>
+<!-- Google Fonts: Cairo for premium Arabic typography -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Lucide Icons -->
+<script src="https://unpkg.com/lucide@latest"></script>
+<!-- Tailwind Configuration -->
+<script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+background: '#0b0b0b',
+surface: '#18181b',
+surfaceHover: '#27272a',
+primary: '#f97316',
+'primary-hover': '#ea580c',
+'primary-glow': 'rgba(249, 115, 22, 0.4)',
+text: '#f4f4f5',
+'text-muted': '#a1a1aa',
+'text-dim': '#71717a',
+accent: '#fbbf24',
+success: '#22c55e',
+danger: '#ef4444'
+},
+fontFamily: {
+cairo: ['Cairo', 'sans-serif']
+},
+animation: {
+'slide-in': 'slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+'slide-out': 'slideOut 0.3s ease-in',
+'fade-in': 'fadeIn 0.3s ease-out',
+'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+'float': 'float 3s ease-in-out infinite'
+},
+keyframes: {
+slideIn: {
+'0%': { transform: 'translateX(-100%)', opacity: '0' },
+'100%': { transform: 'translateX(0)', opacity: '1' }
+},
+slideOut: {
+'0%': { transform: 'translateX(0)', opacity: '1' },
+'100%': { transform: 'translateX(-100%)', opacity: '0' }
+},
+fadeIn: {
+'0%': { opacity: '0', transform: 'translateY(10px)' },
+'100%': { opacity: '1', transform: 'translateY(0)' }
+},
+float: {
+'0%, 100%': { transform: 'translateY(0)' },
+'50%': { transform: 'translateY(-8px)' }
+}
+},
+boxShadow: {
+'glow': '0 0 40px rgba(249, 115, 22, 0.25)',
+'glow-lg': '0 0 60px rgba(249, 115, 22, 0.35)',
+'card': '0 10px 40px -10px rgba(0, 0, 0, 0.5)'
+}
+}
+}
+}
+</script>
+<!-- Custom CSS for premium effects -->
+<style>
+* {
+font-family: 'Cairo', sans-serif;
+-webkit-tap-highlight-color: transparent;
+box-sizing: border-box;
+}
+body {
+background-color: #0b0b0b;
+color: #f4f4f5;
+overflow-x: hidden;
+background-image:
+radial-gradient(ellipse at top, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+radial-gradient(ellipse at bottom right, rgba(249, 115, 22, 0.05) 0%, transparent 60%);
+background-attachment: fixed;
+}
+/* Premium Glassmorphism */
+.glass {
+background: linear-gradient(135deg, rgba(24, 24, 27, 0.85), rgba(24, 24, 27, 0.65));
+backdrop-filter: blur(20px);
+-webkit-backdrop-filter: blur(20px);
+border: 1px solid rgba(249, 115, 22, 0.15);
+box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+.glass-elevated {
+background: linear-gradient(145deg, rgba(30, 30, 35, 0.95), rgba(24, 24, 27, 0.9));
+backdrop-filter: blur(24px);
+-webkit-backdrop-filter: blur(24px);
+border: 1px solid rgba(249, 115, 22, 0.25);
+box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(249, 115, 22, 0.1);
+}
+/* Smooth scrolling */
+html { scroll-behavior: smooth; }
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #18181b; }
+::-webkit-scrollbar-thumb { background: #f97316; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #ea580c; }
+/* Hide scrollbar but allow scrolling */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+/* Premium Image Hover */
+.menu-card-img {
+transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+filter: brightness(0.95);
+}
+.menu-card:hover .menu-card-img {
+transform: scale(1.08);
+filter: brightness(1.05) contrast(1.05);
+}
+/* Button press effect */
+.btn-press {
+transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.btn-press:active {
+transform: scale(0.97);
+filter: brightness(0.95);
+}
+/* Card hover lift */
+.menu-card {
+transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+transform-style: preserve-3d;
+}
+.menu-card:hover {
+transform: translateY(-8px) scale(1.01);
+box-shadow: 0 25px 80px -20px rgba(249, 115, 22, 0.35), 0 10px 40px -10px rgba(0, 0, 0, 0.6);
+border-color: rgba(249, 115, 22, 0.4);
+z-index: 10;
+}
+/* Price badge pulse */
+.price-badge {
+animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+/* Category chip active state */
+.category-chip.active {
+background: linear-gradient(135deg, #f97316, #ea580c);
+box-shadow: 0 4px 20px rgba(249, 115, 22, 0.5);
+transform: translateY(-2px);
+}
+/* Cart item enter animation */
+.cart-item-enter {
+animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+opacity: 0;
+transform: translateX(20px);
+}
+/* Skeleton loading */
+.skeleton {
+background: linear-gradient(90deg, #18181b 25%, #27272a 50%, #18181b 75%);
+background-size: 200% 100%;
+animation: loading 1.8s infinite;
+border-radius: 12px;
+}
+@keyframes loading {
+0% { background-position: 200% 0; }
+100% { background-position: -200% 0; }
+}
+/* Focus visible for accessibility */
+:focus-visible {
+outline: 2px solid #f97316;
+outline-offset: 3px;
+border-radius: 8px;
+}
+/* Arabic text enhancement */
+.arabic-text {
+line-height: 1.8;
+letter-spacing: 0.02em;
+}
+/* Decorative elements */
+.decorative-dot {
+position: absolute;
+width: 4px;
+height: 4px;
+background: rgba(249, 115, 22, 0.6);
+border-radius: 50%;
+animation: float 4s ease-in-out infinite;
+}
+/* Gradient text */
+.gradient-text {
+background: linear-gradient(135deg, #f97316, #fbbf24, #f97316);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-size: 200% 200%;
+animation: gradientShift 3s ease infinite;
+}
+@keyframes gradientShift {
+0%, 100% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+}
+/* Sparkle effect */
+.sparkle {
+position: relative;
+}
+.sparkle::after {
+content: '✨';
+position: absolute;
+top: -8px;
+left: -8px;
+font-size: 12px;
+animation: float 2s ease-in-out infinite;
+}
+/* Input fields */
+.input-field {
+transition: all 0.2s ease;
+}
+.input-field:focus {
+border-color: #f97316;
+box-shadow: 0 0 0 3px rgba(249, 115, 22, 0.1);
+}
+/* Radio cards */
+.radio-card {
+transition: all 0.2s ease;
+}
+input[type="radio"]:checked + .radio-card {
+background: linear-gradient(135deg, #f97316, #ea580c);
+color: white;
+border-color: #f97316;
+box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+}
+</style>
+</head>
+<body class="font-cairo antialiased min-h-screen">
+<!-- ==================== HERO SECTION ==================== -->
+<header class="relative h-[75vh] min-h-[550px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img
+src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=90"
+alt="بريتزل برجر - تجربة فريدة"
+class="w-full h-full object-cover animate-pulse-slow"
+loading="eager"
+>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-background/90 to-background/40"></div>
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(249,115,22,0.15)_0%,_transparent_70%)]"></div>
+</div>
+<!-- Decorative Elements -->
+<div class="decorative-dot" style="top: 20%; left: 15%; animation-delay: 0s;"></div>
+<div class="decorative-dot" style="top: 60%; right: 20%; animation-delay: 1s;"></div>
+<div class="decorative-dot" style="bottom: 30%; left: 25%; animation-delay: 2s;"></div>
+<!-- Premium Glass Content -->
+<div class="relative z-10 text-center px-6 max-w-5xl mx-auto glass-elevated rounded-3xl p-10 md:p-16 border border-primary/20">
+<div class="mb-8">
+<div class="inline-flex items-center justify-center w-24 h-24 md:w-32 md:h-32 rounded-3xl bg-gradient-to-br from-primary/30 to-primary/10 border-2 border-primary/50 mb-6 shadow-glow">
+<div class="relative">
+<i data-lucide="chef-hat" class="w-12 h-12 md:w-16 md:h-16 text-primary"></i>
+<div class="absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full animate-pulse"></div>
+</div>
+</div>
+<h1 class="text-5xl md:text-7xl font-black tracking-tight text-white mb-3">
+<span class="gradient-text">بريتزل</span> برجر
+</h1>
+<p class="text-text-muted/90 text-xl md:text-2xl font-light arabic-text">
+حيث يلتقي الأصالة مع الإبداع في كل قضمة
+</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8">
+<button onclick="scrollToMenu()" class="btn-press inline-flex items-center gap-3 px-10 py-4 bg-gradient-to-r from-primary to-primary-hover text-white font-bold text-lg rounded-2xl transition-all duration-300 shadow-glow-lg hover:shadow-glow hover:scale-105">
+<i data-lucide="utensils" class="w-6 h-6"></i>
+استكشف المنيو الفاخر
+</button>
+<button onclick="toggleCart()" class="btn-press inline-flex items-center gap-3 px-8 py-4 bg-surfaceHover hover:bg-white/10 text-white font-semibold rounded-2xl transition-all duration-300 border border-white/10">
+<i data-lucide="shopping-bag" class="w-5 h-5"></i>
+طلبي (<span id="hero-cart-count">0</span>)
+</button>
+</div>
+<div class="flex flex-wrap justify-center gap-6 mt-10 pt-8 border-t border-white/10">
+<div class="flex items-center gap-2 text-text-muted/80">
+<i data-lucide="clock" class="w-5 h-5 text-primary"></i>
+<span class="text-sm">توصيل خلال 30 دقيقة</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted/80">
+<i data-lucide="shield-check" class="w-5 h-5 text-success"></i>
+<span class="text-sm">مكونات طازجة يومياً</span>
+</div>
+<div class="flex items-center gap-2 text-text-muted/80">
+<i data-lucide="truck" class="w-5 h-5 text-primary"></i>
+<span class="text-sm">توصيل مجاني +200 ج.م</span>
+</div>
+</div>
+</div>
+<button onclick="scrollToMenu()" class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce group">
+<div class="w-10 h-16 rounded-full border-2 border-primary/50 flex items-start justify-center p-2 group-hover:border-primary transition-colors">
+<div class="w-2 h-3 bg-primary rounded-full animate-pulse"></div>
+</div>
+</button>
+</header>
+<!-- ==================== NAVIGATION / CATEGORY FILTERS ==================== -->
+<nav class="sticky top-0 z-40 glass-elevated border-b border-white/5 backdrop-blur-xl">
+<div class="max-w-7xl mx-auto px-4 py-4">
+<div class="flex gap-3 overflow-x-auto no-scrollbar pb-1" id="category-filters" role="tablist">
+<button
+class="category-chip active flex-shrink-0 px-6 py-3 rounded-2xl bg-primary text-white font-bold text-sm transition-all duration-300 btn-press shadow-lg"
+data-category="all"
+role="tab"
+aria-selected="true"
+>
+<span class="flex items-center gap-2">
+<i data-lucide="grid-3x3" class="w-4 h-4"></i>
+الكل
+</span>
+</button>
+<button
+class="category-chip flex-shrink-0 px-6 py-3 rounded-2xl bg-surfaceHover text-text-muted hover:text-white font-medium text-sm transition-all duration-300 btn-press border border-white/5 hover:border-primary/30"
+data-category="burgers"
+role="tab"
+aria-selected="false"
+>
+<span class="flex items-center gap-2">
+<i data-lucide="beef" class="w-4 h-4"></i>
+برجر سيجنتشر
+</span>
+</button>
+<button
+class="category-chip flex-shrink-0 px-6 py-3 rounded-2xl bg-surfaceHover text-text-muted hover:text-white font-medium text-sm transition-all duration-300 btn-press border border-white/5 hover:border-primary/30"
+data-category="sides"
+role="tab"
+aria-selected="false"
+>
+<span class="flex items-center gap-2">
+<i data-lucide="flame" class="w-4 h-4"></i>
+مقبلات فاخرة
+</span>
+</button>
+<button
+class="category-chip flex-shrink-0 px-6 py-3 rounded-2xl bg-surfaceHover text-text-muted hover:text-white font-medium text-sm transition-all duration-300 btn-press border border-white/5 hover:border-primary/30"
+data-category="drinks"
+role="tab"
+aria-selected="false"
+>
+<span class="flex items-center gap-2">
+<i data-lucide="coffee" class="w-4 h-4"></i>
+مشروبات حرفية
+</span>
+</button>
+<button
+class="category-chip flex-shrink-0 px-6 py-3 rounded-2xl bg-surfaceHover text-text-muted hover:text-white font-medium text-sm transition-all duration-300 btn-press border border-white/5 hover:border-primary/30"
+data-category="desserts"
+role="tab"
+aria-selected="false"
+>
+<span class="flex items-center gap-2">
+<i data-lucide="candy" class="w-4 h-4"></i>
+حلويات مميزة
+</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- ==================== MENU GRID ==================== -->
+<main class="max-w-7xl mx-auto px-4 py-10" id="menu-section">
+<div class="text-center mb-12">
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 border border-primary/30 rounded-full mb-5">
+<i data-lucide="sparkles" class="w-4 h-4 text-accent"></i>
+<span class="text-sm font-medium text-primary">تشكيلة حصرية</span>
+</div>
+<h2 class="text-4xl md:text-5xl font-black text-white mb-4 gradient-text">منيو بريتزل برجر</h2>
+<p class="text-text-muted/80 text-lg md:text-xl font-light arabic-text max-w-3xl mx-auto leading-relaxed">
+كل صنف محضر بعناية فائقة من أفضل المكونات الطازجة، ليمنحك تجربة طعم لا تُنسى تجمع بين الأصالة المصرية واللمسة العالمية
+</p>
+</div>
+<div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-7"></div>
+<div id="empty-state" class="hidden text-center py-20">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-surfaceHover border border-white/10 mb-6">
+<i data-lucide="utensils" class="w-10 h-10 text-text-muted/50"></i>
+</div>
+<h3 class="text-xl font-bold text-white mb-2">لا توجد أصناف في هذا القسم</h3>
+<p class="text-text-muted arabic-text">جرب اختيار قسم آخر لاكتشاف تشكيلة أطباقنا الفاخرة</p>
+<button onclick="document.querySelector('[data-category=\'all\']').click()" class="mt-6 btn-press px-6 py-3 bg-primary hover:bg-primary-hover text-white font-medium rounded-xl transition-colors">
+عرض جميع الأصناف
+</button>
+</div>
+</main>
+<!-- ==================== FLOATING ACTION BUTTON (FAB) ==================== -->
+<button
+id="fab-cart"
+class="fixed bottom-6 left-6 z-50 hidden items-center gap-4 px-7 py-4 bg-gradient-to-r from-primary to-primary-hover text-white font-bold rounded-2xl shadow-glow-lg transition-all duration-300 btn-press group animate-fade-in"
+onclick="toggleCart()"
+aria-label="عرض طلبك"
+>
+<div class="relative">
+<i data-lucide="shopping-bag" class="w-7 h-7"></i>
+<span id="fab-count" class="absolute -top-2 -right-2 w-6 h-6 bg-white text-primary text-xs font-black rounded-full flex items-center justify-center border-2 border-background">0</span>
+</div>
+<div class="text-right">
+<div class="text-xs opacity-90">إجمالي الطلب</div>
+<div id="fab-total" class="font-black text-lg">0 ج.م</div>
+</div>
+<i data-lucide="chevron-left" class="w-5 h-5 opacity-70 group-hover:translate-x-1 transition-transform"></i>
+</button>
+<!-- ==================== SLIDE-OUT CART PANEL ==================== -->
+<div id="cart-overlay" class="fixed inset-0 z-50 hidden" onclick="toggleCart()" role="dialog" aria-modal="true">
+<div class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity"></div>
+<div
+id="cart-panel"
+class="absolute left-0 top-0 h-full w-full max-w-md bg-[#111115] border-r border-white/10 shadow-2xl transform transition-transform duration-400 cubic-bezier(0.16, 1, 0.3, 1)"
+onclick="event.stopPropagation()"
+>
+<!-- Cart Header - Premium -->
+<div class="sticky top-0 z-10 glass-elevated border-b border-white/10 px-6 py-5 flex items-center justify-between flex-shrink-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary/20 flex items-center justify-center">
+<i data-lucide="shopping-cart" class="w-5 h-5 text-primary"></i>
+</div>
+<div>
+<h3 class="text-lg font-bold text-white">سلة طلباتك</h3>
+<p class="text-xs text-text-muted" id="cart-items-count">0 أصناف</p>
+</div>
+</div>
+<button
+onclick="toggleCart()"
+class="p-2.5 rounded-xl hover:bg-white/10 transition-colors btn-press"
+aria-label="إغلاق السلة"
+>
+<i data-lucide="x" class="w-6 h-6 text-text-muted hover:text-white"></i>
+</button>
+</div>
+<!-- Scrollable Content Area - Cart Items + Customer Form -->
+<div class="overflow-y-auto" style="max-height: calc(100vh - 380px);">
+<!-- Cart Items Container -->
+<div id="cart-items" class="px-6 py-4 space-y-4">
+<div id="cart-empty" class="text-center py-16">
+<div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-surfaceHover border border-white/10 mb-5">
+<i data-lucide="shopping-bag" class="w-10 h-10 text-text-muted/40"></i>
+</div>
+<h4 class="text-lg font-semibold text-white mb-2">سلتك فارغة</h4>
+<p class="text-text-muted/70 text-sm arabic-text mb-6">أضف بعض الأصناف الرائعة من منيونا الفاخر</p>
+<button onclick="toggleCart()" class="btn-press px-6 py-3 bg-primary hover:bg-primary-hover text-white font-medium rounded-xl transition-colors">
+تصفح المنيو
+</button>
+</div>
+</div>
+<!-- Customer Information Form - Now visible and scrollable -->
+<div id="customer-form" class="hidden border-t border-white/10 px-6 py-4 space-y-4 bg-surfaceHover/30">
+<h4 class="font-semibold text-white flex items-center gap-2 sticky top-0 bg-[#111115] py-2">
+<i data-lucide="user" class="w-5 h-5 text-primary"></i>
+بيانات الاستلام
+</h4>
+<!-- Name -->
+<div>
+<label class="block text-sm text-text-muted mb-1.5">
+<span class="text-danger">*</span> الاسم الكامل
+</label>
+<input
+type="text"
+id="customer-name"
+class="input-field w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-white focus:outline-none"
+placeholder="اكتب اسمك"
+>
+</div>
+<!-- Location Type -->
+<div>
+<label class="block text-sm text-text-muted mb-2">
+<span class="text-danger">*</span> مكان الاستلام
+</label>
+<div class="flex gap-3">
+<label class="flex-1 cursor-pointer">
+<input type="radio" name="location-type" value="restaurant" class="peer sr-only" checked onchange="toggleLocationFields()">
+<div class="radio-card text-center px-4 py-3 bg-surface border border-white/10 rounded-xl font-medium">
+🍽️ المطعم
+</div>
+</label>
+<label class="flex-1 cursor-pointer">
+<input type="radio" name="location-type" value="home" class="peer sr-only" onchange="toggleLocationFields()">
+<div class="radio-card text-center px-4 py-3 bg-surface border border-white/10 rounded-xl font-medium">
+🏠 المنزل
+</div>
+</label>
+</div>
+</div>
+<!-- Table Number (Restaurant) -->
+<div id="table-field">
+<label class="block text-sm text-text-muted mb-1.5">رقم الترابيزة</label>
+<input
+type="number"
+id="table-number"
+class="input-field w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-white focus:outline-none"
+placeholder="مثال: 12"
+>
+</div>
+<!-- Address (Home) -->
+<div id="address-field" class="hidden">
+<label class="block text-sm text-text-muted mb-1.5">
+<span class="text-danger">*</span> العنوان
+</label>
+<textarea
+id="customer-address"
+rows="3"
+class="input-field w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-white focus:outline-none resize-none"
+placeholder="المنطقة، الشارع، رقم العمارة..."
+></textarea>
+</div>
+<!-- Notes -->
+<div>
+<label class="block text-sm text-text-muted mb-1.5">ملاحظات (اختياري)</label>
+<textarea
+id="order-notes"
+rows="2"
+class="input-field w-full px-4 py-3 bg-surface border border-white/10 rounded-xl text-white focus:outline-none resize-none"
+placeholder="طلبات خاصة..."
+></textarea>
+</div>
+</div>
+</div>
+<!-- Cart Footer - Fixed at bottom -->
+<div class="sticky bottom-0 glass-elevated border-t border-white/10 px-6 py-5 space-y-4 flex-shrink-0">
+<!-- Price Breakdown - Premium -->
+<div class="space-y-3 pt-2">
+<div class="flex justify-between items-center">
+<span class="text-text-muted">المجموع الفرعي</span>
+<span id="cart-subtotal" class="font-semibold text-white">0 ج.م</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-muted/80">ضريبة القيمة المضافة (14%)</span>
+<span id="cart-tax" class="text-text-muted">0 ج.م</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-text-muted/80">رسوم التوصيل</span>
+<span id="cart-delivery" class="text-success font-medium">مجاني</span>
+</div>
+<div class="h-px bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
+<div class="flex justify-between items-center pt-2">
+<span class="text-xl font-bold text-white">الإجمالي النهائي</span>
+<span id="cart-total" class="text-3xl font-black gradient-text">0 ج.م</span>
+</div>
+</div>
+<!-- Checkout Button - Premium -->
+<button
+id="checkout-btn"
+onclick="checkoutWhatsApp()"
+class="w-full btn-press flex items-center justify-center gap-3 px-6 py-4 bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#128C7E] hover:to-[#0d7a66] text-white font-black text-lg rounded-2xl transition-all duration-300 shadow-lg shadow-green-900/30 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:from-[#25D366] disabled:hover:to-[#128C7E]"
+disabled
+>
+<i data-lucide="message-circle" class="w-6 h-6"></i>
+إتمام الطلب عبر واتساب
+</button>
+<!-- Trust Badges -->
+<div class="flex items-center justify-center gap-4 pt-2">
+<div class="flex items-center gap-1.5 text-xs text-text-muted/70">
+<i data-lucide="shield-check" class="w-4 h-4 text-success"></i>
+دفع آمن
+</div>
+<div class="flex items-center gap-1.5 text-xs text-text-muted/70">
+<i data-lucide="clock" class="w-4 h-4 text-primary"></i>
+توصيل سريع
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ==================== PREMIUM TOAST NOTIFICATIONS ==================== -->
+<div id="toast-container" class="fixed top-4 left-4 z-[60] space-y-3 max-w-sm"></div>
+<!-- ==================== JAVASCRIPT LOGIC ==================== -->
+<script>
+// ============================================
+// PRETZEL BURGER - PREMIUM ARABIC MENU
+// Vanilla JS | Tailwind CSS | Production Ready
+// Egyptian Style | Professional Portfolio Piece
+// ============================================
+// --- PREMIUM MENU DATA (EGP Prices) ---
+const menuItems = [
+{
+id: 1,
+name: "البريتزل الكلاسيكي الملكي",
+description: "لحم أنجوس واغيو 200جم، جبنة شيدر معتق 24 شهر، بصل كاراميل بالبلسميك، صوص بريتل السري، على خبز بريتل محمص بالزبدة",
+price: 285,
+category: "burgers",
+image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: true,
+prepTime: "12-15 دقيقة",
+calories: "680 سعرة",
+spiceLevel: 1,
+rating: 4.9,
+reviews: 247,
+allergens: ["جلوتين", "ألبان"],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 2,
+name: "ترافل مشروم سويس الفاخر",
+description: "مشروم بورتشيني بري، جبنة سويسرية ذائبة، صوص ترافل أسود إيطالي، جرجير طازج، مايونيز ثوم معمر، على خبز بريوش ذهبي",
+price: 320,
+category: "burgers",
+image: "https://images.unsplash.com/photo-1550547660-d9450f859349?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: true,
+prepTime: "15-18 دقيقة",
+calories: "720 سعرة",
+spiceLevel: 0,
+rating: 4.8,
+reviews: 189,
+allergens: ["جلوتين", "ألبان", "فطر"],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 3,
+name: "دجاج هريسة القاهرة",
+description: "صدر دجاج بلدي مشوي على الفحم، هريسة تونسية حارة، مخلل الليمون المصري، خس رومي، صوص زبادي بالنعناع، على خبز بريتل",
+price: 245,
+category: "burgers",
+image: "https://i.pinimg.com/736x/7c/d2/31/7cd231461df49f19cd066d52a614f815.jpg",
+elements: {
+popular: false,
+prepTime: "10-13 دقيقة",
+calories: "520 سعرة",
+spiceLevel: 3,
+rating: 4.7,
+reviews: 156,
+allergens: ["جلوتين", "ألبان"],
+chefRecommend: false,
+available: true
+}
+},
+{
+id: 4,
+name: "فيجان جاردن دلايت الصحي",
+description: "بروتين نباتي من العدس والكينوا، أفوكادو طازج، براعم فجل، جبنة نباتية كاجو، صوص أعشاب فرنسي، على خبز قمح كامل",
+price: 295,
+category: "burgers",
+image: "https://i.pinimg.com/736x/96/bc/3a/96bc3ae2eca5f4896e5e709b91d0b050.jpg",
+elements: {
+popular: false,
+prepTime: "14-17 دقيقة",
+calories: "480 سعرة",
+spiceLevel: 0,
+rating: 4.6,
+reviews: 98,
+allergens: ["جلوتين", "مكسرات"],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 5,
+name: "بطاطس ترافل بارميزان",
+description: "بطاطس بلدي مقطعة يدوياً، زيت ترافل أبيض، بارميزان ريجيانو مبشور طازجاً، روزماري وثوم، تقدم مع صوص جبن كاممبير دافئ",
+price: 125,
+category: "sides",
+image: "https://i.pinimg.com/736x/67/51/4d/67514d8b588b60f281d479f0391a6706.jpg",
+elements: {
+popular: true,
+prepTime: "8-10 دقيقة",
+calories: "380 سعرة",
+spiceLevel: 0,
+rating: 4.9,
+reviews: 312,
+allergens: ["ألبان"],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 6,
+name: "قطع بريتل المحملة بالجبن",
+description: "قطع بريتل طازجة مخبوزة يومياً، صوص جبن شيدر وبيرة بلدي، خردل ديحون حار، قطع بيكون مقرمش، بصل أخضر",
+price: 145,
+category: "sides",
+image: "https://i.pinimg.com/1200x/87/14/24/87142488d9505c0846836cbfec075c28.jpg",
+elements: {
+popular: false,
+prepTime: "6-8 دقيقة",
+calories: "420 سعرة",
+spiceLevel: 2,
+rating: 4.7,
+reviews: 203,
+allergens: ["جلوتين", "ألبان", "لحم خنزير"],
+chefRecommend: false,
+available: true
+}
+},
+{
+id: 7,
+name: "سلطة النيل الطازجة",
+description: "خس رومي وجرجير، طماطم كرزية من مزرعتنا، خيار بلدي، بصل أحمر مخلل، جبنة فيتا يونانية، صوص بلسميك عسل",
+price: 95,
+category: "sides",
+image: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: false,
+prepTime: "5-7 دقيقة",
+calories: "220 سعرة",
+spiceLevel: 0,
+rating: 4.5,
+reviews: 145,
+allergens: ["ألبان"],
+chefRecommend: false,
+available: true
+}
+},
+{
+id: 8,
+name: "كولا النيل الحرفية",
+description: "كولا مصنعة محلياً بسكر قصب مصري طبيعي، نكهات حمضيات طازجة، قرفة وسنط، تقدم مثلجة مع شريحة ليمون",
+price: 55,
+category: "drinks",
+image: "https://images.unsplash.com/photo-1622483767028-3f66f32aef97?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: false,
+prepTime: "2 دقيقة",
+calories: "180 سعرة",
+spiceLevel: 0,
+rating: 4.6,
+reviews: 267,
+allergens: [],
+chefRecommend: false,
+available: true
+}
+},
+{
+id: 9,
+name: "ليموناضة النعناع بالزنجبيل",
+description: "ليمون طازج معصور يومياً، نعناع حدائقنا، زنجبيل طازج مبشور، مياه غازية فاخرة، تقدم مع مكعبات ثلج كريستال",
+price: 75,
+category: "drinks",
+image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: true,
+prepTime: "3 دقائق",
+calories: "120 سعرة",
+spiceLevel: 1,
+rating: 4.8,
+reviews: 198,
+allergens: [],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 10,
+name: "قهوة أسوان العربية الفاخرة",
+description: "بن عربي من جبال أسوان محمص طازجاً، هيل وجوزة طيب، خيار حليب مصري أو شوفان، تقدم في فنجان نحاسي تقليدي",
+price: 85,
+category: "drinks",
+image: "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: false,
+prepTime: "4-5 دقائق",
+calories: "45 سعرة",
+spiceLevel: 0,
+rating: 4.9,
+reviews: 134,
+allergens: ["قد يحتوي على ألبان"],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 11,
+name: "كنافة بريتل بالمانجو",
+description: "كنافة طازجة محشوة بجبنة عكاوي، طبقة بريتل مقرمش، مانجو مصري طازج، صوص كراميل ملح، آيس كريم فانيليا",
+price: 165,
+category: "desserts",
+image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: true,
+prepTime: "10-12 دقيقة",
+calories: "520 سعرة",
+spiceLevel: 0,
+rating: 4.9,
+reviews: 276,
+allergens: ["جلوتين", "ألبان", "بيض", "مكسرات"],
+chefRecommend: true,
+available: true
+}
+},
+{
+id: 12,
+name: "تشيز كيك التمر بالقهوة",
+description: "تشيز كيك نيويورك كريمي، قاعدة بسكويت بالتمر المصري، صوص قهوة إسبرسو، كراميل ملح، رشة كاكاو",
+price: 145,
+category: "desserts",
+image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=90",
+elements: {
+popular: false,
+prepTime: "3 دقائق",
+calories: "450 سعرة",
+spiceLevel: 0,
+rating: 4.7,
+reviews: 167,
+allergens: ["جلوتين", "ألبان", "بيض"],
+chefRecommend: false,
+available: true
+}
+}
+];
+// --- STATE MANAGEMENT ---
+let cart = [];
+let currentCategory = 'all';
+const TAX_RATE = 0.14;
+const FREE_DELIVERY_THRESHOLD = 200;
+// --- DOM ELEMENTS ---
+const menuGrid = document.getElementById('menu-grid');
+const categoryFilters = document.querySelectorAll('.category-chip');
+const fabCart = document.getElementById('fab-cart');
+const fabCount = document.getElementById('fab-count');
+const fabTotal = document.getElementById('fab-total');
+const heroCartCount = document.getElementById('hero-cart-count');
+const cartItems = document.getElementById('cart-items');
+const cartEmpty = document.getElementById('cart-empty');
+const customerForm = document.getElementById('customer-form');
+const cartItemsCount = document.getElementById('cart-items-count');
+const cartSubtotal = document.getElementById('cart-subtotal');
+const cartTax = document.getElementById('cart-tax');
+const cartDelivery = document.getElementById('cart-delivery');
+const cartTotal = document.getElementById('cart-total');
+const checkoutBtn = document.getElementById('checkout-btn');
+const toastContainer = document.getElementById('toast-container');
+const loadMoreBtn = document.getElementById('load-more-btn');
+// --- INITIALIZATION ---
+document.addEventListener('DOMContentLoaded', () => {
+// Initialize Lucide icons
+lucide.createIcons();
+// Render menu
+renderMenu();
+// Setup event listeners
+setupEventListeners();
+// Load cart from localStorage
+loadCart();
+// Premium: Add subtle entrance animations
+setTimeout(() => {
+document.querySelectorAll('.menu-card').forEach((card, i) => {
+card.style.animation = `fade-in 0.4s ease-out ${i * 0.1}s forwards`;
+card.style.opacity = '0';
+card.style.transform = 'translateY(20px)';
+});
+}, 300);
+});
+// --- EVENT LISTENERS ---
+function setupEventListeners() {
+// Category filter clicks with premium feedback
+categoryFilters.forEach(chip => {
+chip.addEventListener('click', (e) => {
+// Haptic feedback simulation
+if (navigator.vibrate) navigator.vibrate(10);
+// Update active state with animation
+categoryFilters.forEach(c => {
+c.classList.remove('active', 'shadow-lg');
+c.classList.add('bg-surfaceHover', 'text-text-muted', 'border-white/5');
+c.setAttribute('aria-selected', 'false');
+});
+e.currentTarget.classList.add('active', 'shadow-lg');
+e.currentTarget.classList.remove('bg-surfaceHover', 'text-text-muted', 'border-white/5');
+e.currentTarget.setAttribute('aria-selected', 'true');
+// Filter menu with smooth transition
+currentCategory = e.currentTarget.dataset.category;
+menuGrid.style.opacity = '0.7';
+menuGrid.style.transform = 'translateY(10px)';
+setTimeout(() => {
+renderMenu();
+menuGrid.style.opacity = '1';
+menuGrid.style.transform = 'translateY(0)';
+}, 200);
+});
+});
+// Load more functionality (premium touch)
+loadMoreBtn?.addEventListener('click', () => {
+showToast('تم عرض جميع أصناف التشكيلة الحالية ✨', 'success');
+loadMoreBtn.parentElement.style.display = 'none';
+});
+// Close cart on escape key
+document.addEventListener('keydown', (e) => {
+if (e.key === 'Escape') closeCart();
+});
+// Close cart when clicking outside on mobile
+document.addEventListener('touchstart', (e) => {
+const cartPanel = document.getElementById('cart-panel');
+const fab = document.getElementById('fab-cart');
+if (!cartPanel.contains(e.target) && !fab.contains(e.target) && !cartPanel.classList.contains('hidden')) {
+closeCart();
+}
+});
+}
+// --- PREMIUM RENDER FUNCTIONS ---
+function renderMenu() {
+// Filter items
+const filteredItems = currentCategory === 'all'
+? menuItems
+: menuItems.filter(item => item.category === currentCategory);
+// Toggle empty state
+document.getElementById('empty-state').classList.toggle('hidden', filteredItems.length > 0);
+// Show/hide load more button
+const loadMoreContainer = document.getElementById('load-more-container');
+if (loadMoreContainer) {
+loadMoreContainer.classList.toggle('hidden', currentCategory !== 'all' || filteredItems.length < 8);
+}
+// Clear and render grid with premium cards
+menuGrid.innerHTML = filteredItems.map(item => createPremiumMenuItemHTML(item)).join('');
+// Add event listeners to add buttons
+document.querySelectorAll('.add-to-cart-btn').forEach(btn => {
+btn.addEventListener('click', (e) => {
+e.stopPropagation();
+const itemId = parseInt(e.currentTarget.dataset.id);
+addToCart(itemId);
+});
+});
+// Re-initialize Lucide icons for new elements
+lucide.createIcons();
+}
+function createPremiumMenuItemHTML(item) {
+const { elements } = item;
+// Generate spice level dots
+const spiceDots = Array(3).fill(0).map((_, i) =>
+`<span class="w-2 h-2 rounded-full ${i < elements.spiceLevel ? 'bg-primary' : 'bg-white/10'}"></span>`
+).join('');
+// Generate allergen tags
+const allergenTags = elements.allergens.length > 0
+? elements.allergens.slice(0, 2).map(a => `<span class="px-2 py-0.5 bg-white/5 text-text-muted/70 text-xs rounded-md">${a}</span>`).join('')
+: '<span class="px-2 py-0.5 bg-success/10 text-success text-xs rounded-md">آمن</span>';
+return `
+<article class="menu-card glass-elevated rounded-3xl overflow-hidden group cursor-pointer" onclick="this.querySelector('.add-to-cart-btn')?.click()">
+<!-- Premium Image Container -->
+<div class="relative h-56 overflow-hidden">
+<img
+src="${item.image}"
+alt="${item.name}"
+class="menu-card-img w-full h-full object-cover"
+loading="lazy"
+>
+<!-- Gradient Overlay -->
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-60 group-hover:opacity-80 transition-opacity"></div>
+<!-- Premium Badges Row -->
+<div class="absolute top-4 right-4 flex flex-col gap-2">
+${elements.popular ? `
+<span class="px-3 py-1.5 bg-gradient-to-r from-accent to-yellow-500 text-black text-xs font-black rounded-xl shadow-lg flex items-center gap-1">
+<i data-lucide="star" class="w-3 h-3 fill-black"></i>
+الأكثر طلباً
+</span>
+` : ''}
+${elements.chefRecommend ? `
+<span class="px-3 py-1.5 bg-primary/90 text-white text-xs font-bold rounded-xl shadow-lg flex items-center gap-1">
+<i data-lucide="chef-hat" class="w-3 h-3"></i>
+اختيار الشيف
+</span>
+` : ''}
+</div>
+<!-- Quick Add Overlay -->
+<div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-all duration-300 flex items-center justify-center backdrop-blur-sm">
+<button
+data-id="${item.id}"
+class="add-to-cart-btn btn-press px-8 py-3 bg-gradient-to-r from-primary to-primary-hover hover:from-primary-hover hover:to-primary text-white font-bold rounded-2xl transition-all duration-300 shadow-glow flex items-center gap-2 transform group-hover:scale-105"
+>
+<i data-lucide="plus" class="w-5 h-5"></i>
+أضف للطلب - ${item.price} ج.م
+</button>
+</div>
+<!-- Price Badge - Premium -->
+<div class="absolute bottom-4 left-4 price-badge">
+<span class="px-4 py-2 bg-gradient-to-r from-primary to-primary-hover text-white font-black text-lg rounded-xl shadow-lg">
+${item.price} <span class="text-sm font-medium">ج.م</span>
+</span>
+</div>
+</div>
+<!-- Premium Content Section -->
+<div class="p-6 space-y-4">
+<!-- Title & Rating Row -->
+<div class="flex justify-between items-start gap-3">
+<h3 class="font-black text-xl text-white leading-tight line-clamp-2">${item.name}</h3>
+<div class="flex items-center gap-1 flex-shrink-0">
+<i data-lucide="star" class="w-4 h-4 text-accent fill-accent"></i>
+<span class="font-bold text-white text-sm">${elements.rating}</span>
+<span class="text-text-muted/60 text-xs">(${elements.reviews})</span>
+</div>
+</div>
+<!-- Premium Description -->
+<p class="text-text-muted/85 text-sm arabic-text leading-relaxed line-clamp-3 min-h-[4.5rem]">
+${item.description}
+</p>
+<!-- Info Grid - 9 Elements Display -->
+<div class="grid grid-cols-3 gap-3 pt-2 border-t border-white/5">
+<!-- Element 1: Prep Time -->
+<div class="text-center p-2 bg-surfaceHover/50 rounded-xl">
+<i data-lucide="clock" class="w-4 h-4 text-primary mx-auto mb-1"></i>
+<span class="text-xs text-text-muted/80 block">${elements.prepTime}</span>
+</div>
+<!-- Element 2: Calories -->
+<div class="text-center p-2 bg-surfaceHover/50 rounded-xl">
+<i data-lucide="flame" class="w-4 h-4 text-orange-400 mx-auto mb-1"></i>
+<span class="text-xs text-text-muted/80 block">${elements.calories}</span>
+</div>
+<!-- Element 3: Spice Level -->
+<div class="text-center p-2 bg-surfaceHover/50 rounded-xl">
+<i data-lucide="pepper" class="w-4 h-4 text-red-400 mx-auto mb-1"></i>
+<div class="flex justify-center gap-0.5">${spiceDots}</div>
+</div>
+</div>
+<!-- Element 4: Allergens -->
+<div class="flex flex-wrap gap-1.5">
+${allergenTags}
+</div>
+<!-- Element 5: Availability -->
+<div class="flex items-center gap-2 pt-1">
+<span class="w-2 h-2 rounded-full ${elements.available ? 'bg-success' : 'bg-danger'} animate-pulse"></span>
+<span class="text-xs ${elements.available ? 'text-success' : 'text-danger'} font-medium">
+${elements.available ? 'متاح للطلب الآن' : 'غير متاح حالياً'}
+</span>
+</div>
+<!-- Element 6: Add Button (Always Visible on Mobile) -->
+<button
+data-id="${item.id}"
+class="add-to-cart-btn btn-press w-full flex items-center justify-center gap-2 px-4 py-3.5 bg-gradient-to-r from-primary/20 to-primary/10 hover:from-primary/30 hover:to-primary/20 text-primary font-bold rounded-2xl transition-all duration-300 border border-primary/30 sm:hidden"
+>
+<i data-lucide="shopping-bag" class="w-4 h-4"></i>
+أضف للطلب • ${item.price} ج.م
+</button>
+<!-- Element 7: Quick View (Desktop) -->
+<button class="hidden sm:flex items-center justify-center gap-2 w-full px-4 py-2.5 text-text-muted/70 hover:text-primary text-sm font-medium transition-colors group/btn">
+<i data-lucide="eye" class="w-4 h-4 group-hover/btn:scale-110 transition-transform"></i>
+تفاصيل الصنف
+</button>
+<!-- Element 8: Share -->
+<button class="hidden sm:flex items-center justify-center gap-2 w-full px-4 py-2.5 text-text-muted/70 hover:text-primary text-sm font-medium transition-colors group/btn">
+<i data-lucide="share-2" class="w-4 h-4 group-hover/btn:scale-110 transition-transform"></i>
+مشاركة
+</button>
+<!-- Element 9: Favorite -->
+<button class="hidden sm:flex items-center justify-center gap-2 w-full px-4 py-2.5 text-text-muted/70 hover:text-accent text-sm font-medium transition-colors group/btn">
+<i data-lucide="heart" class="w-4 h-4 group-hover/btn:scale-110 transition-transform"></i>
+المفضلة
+</button>
+</div>
+<!-- Premium Hover Glow Effect -->
+<div class="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+style="background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(249,115,22,0.15), transparent 40%)">
+</div>
+</article>
+`;
+}
+// --- PREMIUM CART FUNCTIONS ---
+function addToCart(itemId) {
+const item = menuItems.find(i => i.id === itemId);
+if (!item || !item.elements.available) {
+if (!item.elements.available) showToast('عذراً، هذا الصنف غير متاح حالياً', 'error');
+return;
+}
+// Haptic feedback
+if (navigator.vibrate) navigator.vibrate([10, 20, 10]);
+const existingItem = cart.find(i => i.id === itemId);
+if (existingItem) {
+existingItem.quantity += 1;
+} else {
+cart.push({ ...item, quantity: 1 });
+}
+// Save and update UI
+saveCart();
+updateCartUI();
+// Premium toast with item image
+showToastWithImage(`تم إضافة "${item.name}" لطلبك ✨`, item.image, 'success');
+// Animate button with premium effect
+const btn = event.target.closest('.add-to-cart-btn');
+if (btn) {
+btn.classList.add('scale-90', 'brightness-90');
+setTimeout(() => btn.classList.remove('scale-90', 'brightness-90'), 200);
+}
+}
+function updateCartItemQuantity(itemId, change) {
+const item = cart.find(i => i.id === itemId);
+if (!item) return;
+item.quantity += change;
+// Remove if quantity <= 0
+if (item.quantity <= 0) {
+removeFromCart(itemId);
+return;
+}
+saveCart();
+updateCartUI();
+}
+function removeFromCart(itemId) {
+const item = cart.find(i => i.id === itemId);
+cart = cart.filter(i => i.id !== itemId);
+saveCart();
+updateCartUI();
+if (item) {
+showToast(`تم إزالة "${item.name}" من طلبك`, 'info');
+}
+}
+function updateCartUI() {
+// Update FAB and Hero count
+const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+fabCount.textContent = totalItems;
+heroCartCount.textContent = totalItems;
+fabTotal.textContent = `${subtotal} ج.م`;
+// Show/hide FAB with animation
+if (totalItems === 0) {
+fabCart.classList.add('hidden');
+fabCart.classList.remove('flex');
+} else {
+fabCart.classList.remove('hidden');
+fabCart.classList.add('flex');
+}
+// Update cart panel
+if (cart.length === 0) {
+cartEmpty.classList.remove('hidden');
+customerForm.classList.add('hidden');
+document.querySelectorAll('.cart-item').forEach(el => el.remove());
+checkoutBtn.disabled = true;
+} else {
+cartEmpty.classList.add('hidden');
+customerForm.classList.remove('hidden'); // Show customer form
+renderCartItems();
+checkoutBtn.disabled = false;
+}
+// Update items count in cart header
+cartItemsCount.textContent = `${totalItems} ${totalItems === 1 ? 'صنف' : 'أصناف'}`;
+// Calculate totals with Egyptian formatting
+const tax = subtotal * TAX_RATE;
+const delivery = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : 35;
+const total = subtotal + tax + delivery;
+cartSubtotal.textContent = `${subtotal.toFixed(2)} ج.م`;
+cartTax.textContent = `${tax.toFixed(2)} ج.م`;
+cartDelivery.textContent = delivery === 0 ? 'مجاني 🎁' : `${delivery} ج.م`;
+cartDelivery.className = delivery === 0 ? 'text-success font-medium' : 'text-text-muted';
+cartTotal.textContent = `${total.toFixed(2)} ج.م`;
+// Add free delivery badge if close to threshold
+if (subtotal < FREE_DELIVERY_THRESHOLD && subtotal > FREE_DELIVERY_THRESHOLD - 100) {
+const remaining = FREE_DELIVERY_THRESHOLD - subtotal;
+showToast(`أضف ${remaining} ج.م أخرى للتوصيل المجاني! 🚚`, 'info');
+}
+}
+function renderCartItems() {
+// Clear existing items (except empty state)
+document.querySelectorAll('.cart-item').forEach(el => el.remove());
+// Render each cart item with premium design
+cart.forEach((item, index) => {
+const itemEl = document.createElement('div');
+itemEl.className = 'cart-item glass-elevated rounded-2xl p-4 flex gap-4 cart-item-enter';
+itemEl.style.animationDelay = `${index * 0.05}s`;
+itemEl.innerHTML = `
+<!-- Premium Image -->
+<div class="relative w-24 h-24 rounded-2xl overflow-hidden flex-shrink-0 border border-white/10">
+<img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover">
+<span class="absolute top-2 left-2 px-2 py-1 bg-primary text-white text-xs font-bold rounded-lg">
+${item.quantity}×
+</span>
+</div>
+<!-- Content -->
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start mb-1">
+<h4 class="font-bold text-white truncate pr-2">${item.name}</h4>
+<button
+onclick="removeFromCart(${item.id})"
+class="p-1.5 hover:bg-white/10 rounded-lg transition-colors btn-press"
+aria-label="إزالة الصنف"
+>
+<i data-lucide="trash-2" class="w-4 h-4 text-text-muted hover:text-danger"></i>
+</button>
+</div>
+<p class="text-text-muted/70 text-xs mb-3 arabic-text line-clamp-2">${item.description}</p>
+<!-- Price & Quantity Row -->
+<div class="flex justify-between items-center">
+<span class="text-primary font-black text-lg">${item.price} ج.م</span>
+<div class="flex items-center gap-2 bg-surfaceHover rounded-xl p-1 border border-white/5">
+<button
+onclick="updateCartItemQuantity(${item.id}, -1)"
+class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors btn-press text-white"
+aria-label="تقليل الكمية"
+>
+<i data-lucide="minus" class="w-3.5 h-3.5"></i>
+</button>
+<span class="font-bold text-white w-7 text-center">${item.quantity}</span>
+<button
+onclick="updateCartItemQuantity(${item.id}, 1)"
+class="w-7 h-7 flex items-center justify-center rounded-lg hover:bg-white/10 transition-colors btn-press text-white"
+aria-label="زيادة الكمية"
+>
+<i data-lucide="plus" class="w-3.5 h-3.5"></i>
+</button>
+</div>
+</div>
+<!-- Subtotal for this item -->
+<div class="mt-2 pt-2 border-t border-white/5 flex justify-end">
+<span class="text-sm text-text-muted">المجموع: </span>
+<span class="text-sm font-bold text-primary mr-1">${(item.price * item.quantity).toFixed(2)} ج.م</span>
+</div>
+</div>
+`;
+cartItems.insertBefore(itemEl, cartEmpty);
+});
+// Re-initialize Lucide icons
+lucide.createIcons();
+}
+function toggleCart() {
+const overlay = document.getElementById('cart-overlay');
+const panel = document.getElementById('cart-panel');
+const isOpen = !overlay.classList.contains('hidden');
+if (isOpen) {
+closeCart();
+} else {
+openCart();
+}
+}
+function openCart() {
+const overlay = document.getElementById('cart-overlay');
+const panel = document.getElementById('cart-panel');
+overlay.classList.remove('hidden');
+// Force reflow for smooth animation
+void panel.offsetWidth;
+panel.classList.remove('-translate-x-full');
+panel.classList.add('translate-x-0');
+// Prevent body scroll
+document.body.style.overflow = 'hidden';
+// Premium: Add entrance animation to cart items
+setTimeout(() => {
+document.querySelectorAll('.cart-item').forEach((item, i) => {
+item.style.opacity = '1';
+item.style.transform = 'translateX(0)';
+});
+}, 100);
+}
+function closeCart() {
+const overlay = document.getElementById('cart-overlay');
+const panel = document.getElementById('cart-panel');
+panel.classList.remove('translate-x-0');
+panel.classList.add('-translate-x-full');
+// Hide overlay after animation
+setTimeout(() => {
+overlay.classList.add('hidden');
+}, 400);
+// Restore body scroll
+document.body.style.overflow = '';
+}
+// --- WHATSAPP CHECKOUT - EGYPTIAN STYLE ---
+function checkoutWhatsApp() {
+if (cart.length === 0) {
+showToast('سلتك فارغة، أضف بعض الأصناف الرائعة أولاً! 🍔', 'error');
+return;
+}
+// Get customer info
+const name = document.getElementById('customer-name').value.trim();
+const locationType = document.querySelector('input[name="location-type"]:checked');
+const table = document.getElementById('table-number').value.trim();
+const address = document.getElementById('customer-address').value.trim();
+const notes = document.getElementById('order-notes').value.trim();
+// Validation
+if (!name) {
+showToast('⚠️ من فضلك أدخل اسمك', 'error');
+document.getElementById('customer-name').focus();
+return;
+}
+if (!locationType) {
+showToast('⚠️ اختر مكان الاستلام', 'error');
+return;
+}
+if (locationType.value === 'home' && !address) {
+showToast('⚠️ أدخل عنوانك للتوصيل', 'error');
+document.getElementById('customer-address').focus();
+return;
+}
+// Calculate totals
+const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+const tax = subtotal * TAX_RATE;
+const delivery = subtotal >= FREE_DELIVERY_THRESHOLD ? 0 : 35;
+const total = subtotal + tax + delivery;
+// Premium formatted message with Egyptian Arabic flair
+let message = `*🍔 طلب جديد - بريتل برجر الفاخر 🍔*\n`;
+message += `*─────────────────*\n\n`;
+message += `*👤 الاسم:* ${name}\n`;
+message += `*📍 الاستلام:* ${locationType.value === 'restaurant' ? `في المطعم - ترابيزة ${table || 'غير محدد'}` : `توصيل منزلي: ${address}`}\n`;
+if (notes) message += `*📝 ملاحظات:* ${notes}\n\n`;
+message += `*📋 تفاصيل الطلب:*\n`;
+cart.forEach((item, index) => {
+message += `${index + 1}. *${item.name}*\n`;
+message += `   الكمية: ${item.quantity} × ${item.price} ج.م = *${(item.price * item.quantity).toFixed(2)} ج.م*\n`;
+message += `   ${item.description}\n`;
+if (item.elements.spiceLevel > 0) {
+message += `   🔥 مستوى الحر: ${'🌶️'.repeat(item.elements.spiceLevel)}\n`;
+}
+message += `\n`;
+});
+message += `*─────────────────*\n`;
+message += `*💰 ملخص الأسعار:*\n`;
+message += `المجموع الفرعي: ${subtotal.toFixed(2)} ج.م\n`;
+message += `ضريبة القيمة المضافة (14%): ${tax.toFixed(2)} ج.م\n`;
+message += `رسوم التوصيل: ${delivery === 0 ? 'مجاني 🎁' : delivery + ' ج.م'}\n`;
+message += `*─────────────────*\n`;
+message += `*🔥 الإجمالي النهائي: ${total.toFixed(2)} ج.م 🔥*\n\n`;
+message += `*✨ شكراً لثقتكم في بريتل برجر!*\n`;
+message += `فريقنا يحضر طلبكم بحب وجودة عالية 🧡\n`;
+message += `للاستفسار: 01040260963`;
+// Encode and redirect
+const encodedMessage = encodeURIComponent(message);
+const phoneNumber = '201040260963';
+const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+// Premium confirmation
+showToast('جاري تحويلك لواتساب لإتمام الطلب... ✨', 'success');
+// Open WhatsApp with slight delay for UX
+setTimeout(() => {
+window.open(whatsappURL, '_blank');
+// Optional: Clear cart after successful checkout
+// cart = []; saveCart(); updateCartUI();
+}, 1800);
+}
+// --- PREMIUM TOAST NOTIFICATIONS ---
+function showToast(message, type = 'info') {
+const toast = document.createElement('div');
+// Premium styles based on type
+const styles = {
+success: 'border-success/50 bg-gradient-to-r from-success/10 to-green-900/20',
+error: 'border-danger/50 bg-gradient-to-r from-danger/10 to-red-900/20',
+info: 'border-primary/50 bg-gradient-to-r from-primary/10 to-orange-900/20'
+};
+const icons = {
+success: 'check-circle',
+error: 'alert-circle',
+info: 'sparkles'
+};
+const colors = {
+success: 'text-success',
+error: 'text-danger',
+info: 'text-primary'
+};
+toast.className = `glass-elevated border-r-4 ${styles[type]} rounded-2xl p-4 shadow-glow flex items-center gap-3 animate-slide-in min-w-[280px] max-w-sm`;
+toast.innerHTML = `
+<div class="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center flex-shrink-0">
+<i data-lucide="${icons[type]}" class="w-5 h-5 ${colors[type]}"></i>
+</div>
+<p class="text-sm font-medium text-white arabic-text leading-relaxed">${message}</p>
+<button onclick="this.closest('.glass-elevated').remove()" class="mr-auto p-2 hover:bg-white/10 rounded-lg transition-colors btn-press">
+<i data-lucide="x" class="w-4 h-4 text-text-muted/70"></i>
+</button>
+`;
+toastContainer.appendChild(toast);
+lucide.createIcons();
+// Auto-remove after 4.5 seconds with fade out
+setTimeout(() => {
+toast.style.opacity = '0';
+toast.style.transform = 'translateX(100%)';
+setTimeout(() => toast.remove(), 300);
+}, 4500);
+}
+// Premium toast with item image
+function showToastWithImage(message, imageUrl, type = 'success') {
+const toast = document.createElement('div');
+const styles = {
+success: 'border-success/50',
+error: 'border-danger/50',
+info: 'border-primary/50'
+};
+toast.className = `glass-elevated border-r-4 ${styles[type]} rounded-2xl p-3 shadow-glow flex items-center gap-3 animate-slide-in min-w-[300px]`;
+toast.innerHTML = `
+<img src="${imageUrl}" alt="item" class="w-14 h-14 rounded-xl object-cover border border-white/10 flex-shrink-0">
+<div class="flex-1 min-w-0">
+<p class="text-sm font-medium text-white arabic-text leading-relaxed">${message}</p>
+<p class="text-xs text-text-muted/70 mt-1">اضغط هنا لعرض طلبك</p>
+</div>
+<button onclick="toggleCart(); this.closest('.glass-elevated').remove()" class="p-2 hover:bg-white/10 rounded-lg transition-colors btn-press">
+<i data-lucide="arrow-left" class="w-5 h-5 text-primary"></i>
+</button>
+`;
+toastContainer.appendChild(toast);
+lucide.createIcons();
+// Auto-remove after 5 seconds
+setTimeout(() => {
+toast.style.opacity = '0';
+toast.style.transform = 'translateX(100%)';
+setTimeout(() => toast.remove(), 300);
+}, 5000);
+// Click to open cart
+toast.addEventListener('click', (e) => {
+if (!e.target.closest('button')) {
+toggleCart();
+toast.remove();
+}
+});
+}
+// --- LOCAL STORAGE ---
+function saveCart() {
+try {
+localStorage.setItem('pretzel-cart-eg', JSON.stringify(cart));
+} catch (e) {
+console.warn('Could not save cart', e);
+}
+}
+function loadCart() {
+try {
+const saved = localStorage.getItem('pretzel-cart-eg');
+if (saved) {
+cart = JSON.parse(saved);
+updateCartUI();
+}
+} catch (e) {
+console.warn('Could not load cart', e);
+cart = [];
+}
+}
+// --- UTILITIES ---
+function scrollToMenu() {
+document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function toggleLocationFields() {
+const locationType = document.querySelector('input[name="location-type"]:checked');
+const isHome = locationType && locationType.value === 'home';
+const tableField = document.getElementById('table-field');
+const addressField = document.getElementById('address-field');
+if (isHome) {
+tableField.classList.add('hidden');
+addressField.classList.remove('hidden');
+} else {
+tableField.classList.remove('hidden');
+addressField.classList.add('hidden');
+}
+}
+// Mouse move effect for card glow (premium touch)
+document.addEventListener('mousemove', (e) => {
+document.querySelectorAll('.menu-card:hover').forEach(card => {
+const rect = card.getBoundingClientRect();
+const x = e.clientX - rect.left;
+const y = e.clientY - rect.top;
+card.style.setProperty('--mouse-x', `${x}px`);
+card.style.setProperty('--mouse-y', `${y}px`);
+});
+});
+// Expose functions to global scope
+window.addToCart = addToCart;
+window.removeFromCart = removeFromCart;
+window.updateCartItemQuantity = updateCartItemQuantity;
+window.toggleCart = toggleCart;
+window.checkoutWhatsApp = checkoutWhatsApp;
+window.scrollToMenu = scrollToMenu;
+window.closeCart = closeCart;
+window.toggleLocationFields = toggleLocationFields;
+</script>
+</body>
+</html>
